@@ -1,0 +1,31 @@
+SELECT
+    CONNECTION_ID() AS sesion,
+    USER() AS usuario_conectado,
+    CURRENT_USER() AS usuario_autenticado;
+    
+USE licoreria_db;
+
+SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+
+START TRANSACTION;
+
+SELECT
+    precio_venta
+FROM PRODUCTO
+WHERE id_producto = 1;
+
+
+ROLLBACK; 
+
+
+USE licoreria_db;
+
+SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED;
+
+START TRANSACTION;
+
+SELECT precio_venta
+FROM PRODUCTO
+WHERE id_producto = 1;
+
+ROLLBACK; 
